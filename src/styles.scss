@@ -1,1 +1,158 @@
-/* You can add global styles to this file, and also import other style files */
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --color-bg: hsl(214, 66%, 88%);
+  --color-surface: hsl(213, 95%, 85%);
+  --color-primary: hsl(211, 37%, 49%);
+
+  --color-text: hsl(215, 28%, 17%);
+  --color-text-muted: hsl(220, 9%, 46%);
+
+  --color-success: hsl(139, 23%, 47%);
+  --color-danger: hsl(355, 49%, 52%);
+
+  --shadow-sm: 5px 10px 20px hsla(0, 0%, 0%, 0.09);
+  --shadow-sl: 5px 5px 10px hsla(0, 0%, 0%, 0.25);
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  padding-inline: 30%;
+  font-size: 1.5rem;
+}
+
+main {
+  padding: 4vh;
+  background-color: var(--color-surface);
+  border-radius: 0px 0px 20px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.todo {
+  background-color: var(--color-bg);
+  list-style-type: none;
+  margin-block: 0.5rem;
+  padding: 1% 5%;
+  border-radius: 5px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+h1 {
+  font-family: 'Birthstone', sans-serif;
+  font-size: 3em;
+  font-weight: 400;
+  font-style: normal;
+  margin-block: 1rem;
+}
+
+.todo-text {
+  margin-block: 0.5rem;
+}
+
+button {
+  cursor: pointer;
+}
+
+button.add-todo {
+  border: 1px solid var(--color-primary);
+  padding: 1rem;
+  background-color: var(--color-primary);
+  color: var(--color-bg);
+  border-radius: 5px;
+  box-shadow: var(--shadow-sl);
+  width: 100%;
+}
+
+button.add-todo:hover {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+button.todo-action {
+  background: none;
+  border: none;
+}
+
+.todo-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.todo-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+/* A valódi checkbox elrejtése */
+.todo-checkbox input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* Saját checkbox */
+.checkmark {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #888;
+  border-radius: 6px;
+  position: relative;
+  transition: 1s;
+}
+
+/* Kipipált állapot */
+.todo-checkbox input:checked + .checkmark {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+/* Pipa */
+.todo-checkbox input:checked + .checkmark::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+
+  transform: rotate(45deg);
+}
+
+/* Keyboard focus accessibility */
+.todo-checkbox input:focus + .checkmark {
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+.todo-main-elements {
+  display: flex;
+  gap: 0.5rem;
+}
+.todo-action > svg:hover {
+  filter: drop-shadow(2px 2px 3px rgba(0, 0, 0, 0.3)) brightness(1.2);
+}
+
+.lucide {
+  stroke-width: 2.2;
+  color: inherit;
+}
+
+.delete {
+  color: var(--color-danger);
+}
