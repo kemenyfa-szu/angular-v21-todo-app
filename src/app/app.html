@@ -2,51 +2,9 @@
   <h1>My Todo App</h1>
   <section class="todos">
     <ul>
-      <li class="todo">
-        <div class="todo-main-elements">
-          <label class="todo-checkbox">
-            <input id="todo1" type="checkbox" />
-            <span class="checkmark"></span>
-            <span class="todo-text">Take out trash</span>
-          </label>
-        </div>
-        <div class="todo-actions">
-          <button class="todo-action" title="Edit todo"><svg lucidePencil></svg></button>
-          <button class="todo-action" title="Delete todo">
-            <svg class="delete" lucideX></svg>
-          </button>
-        </div>
-      </li>
-      <li class="todo">
-        <div class="todo-main-elements">
-          <label class="todo-checkbox">
-            <input id="todo2" type="checkbox" />
-            <span class="checkmark"></span>
-            <span class="todo-text">Feed the dog</span>
-          </label>
-        </div>
-        <div class="todo-actions">
-          <button class="todo-action" title="Edit todo"><svg lucidePencil></svg></button>
-          <button class="todo-action" title="Delete todo">
-            <svg class="delete" lucideX></svg>
-          </button>
-        </div>
-      </li>
-      <li class="todo">
-        <div class="todo-main-elements">
-          <label class="todo-checkbox">
-            <input id="todo3" type="checkbox" />
-            <span class="checkmark"></span>
-          </label>
-          <span class="todo-text">Mow the grass</span>
-        </div>
-        <div class="todo-actions">
-          <button class="todo-action" title="Edit todo"><svg lucidePencil></svg></button>
-          <button class="todo-action" title="Delete todo">
-            <svg class="delete" lucideX></svg>
-          </button>
-        </div>
-      </li>
+      @for (todo of todos; track todo.id) {
+        <app-todo [todoData]="todo"></app-todo>
+      }
     </ul>
     <button class="add-todo" title="Add todo"><svg lucidePlus></svg></button>
   </section>
